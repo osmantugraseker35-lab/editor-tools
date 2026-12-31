@@ -1,0 +1,83 @@
+{
+  "name": "editor-araclari",
+  "displayName": "GeriSar, Defter, Kilit ve Sapma",
+  "description": "Python kaydı, bellek içi SQL, PostgreSQL kilit analizi ve JSON yapı karşılaştırması.",
+  "publisher": "osmantugraseker35-lab",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "repository": "https://github.com/osmantugraseker35-lab/editor-araclari",
+  "main": "./extension.cjs",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "ots.gerisar",
+        "title": "GeriSar: Python dosyasını çalıştır ve kaydı aç",
+        "enablement": "resourceExtname == .py"
+      },
+      {
+        "command": "ots.defter",
+        "title": "Defter: SQL dosyasını bellekte çalıştır",
+        "enablement": "resourceExtname == .sql"
+      },
+      {
+        "command": "ots.kilit",
+        "title": "Kilit: PostgreSQL kilitlerini denetle",
+        "enablement": "resourceExtname == .sql"
+      },
+      {
+        "command": "ots.sapma",
+        "title": "Sapma: Önceki JSON dosyasıyla karşılaştır",
+        "enablement": "resourceExtname == .json"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ots.gerisar",
+          "when": "resourceExtname == .py",
+          "group": "ots"
+        },
+        {
+          "command": "ots.defter",
+          "when": "resourceExtname == .sql",
+          "group": "ots"
+        },
+        {
+          "command": "ots.kilit",
+          "when": "resourceExtname == .sql",
+          "group": "ots"
+        },
+        {
+          "command": "ots.sapma",
+          "when": "resourceExtname == .json",
+          "group": "ots"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GeriSar ve Defter",
+      "properties": {
+        "ots.python": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Python 3.12+ yorumlayıcısının tam yolu. Boşsa proje .venv ortamı veya sistem Python sürümü kullanılır."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  },
+  "license": "MIT"
+}
