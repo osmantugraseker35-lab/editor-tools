@@ -1,6 +1,6 @@
 # Editör araçları
 
-[İndir](https://github.com/osmantugraseker35-lab/editor-araclari/releases/latest) · [Tarayıcıda dene](https://osmantugraseker35-lab.github.io/)
+[İndir](https://github.com/osmantugraseker35-lab/editor-tools/releases/latest) · [Tarayıcıda dene](https://osmantugraseker35-lab.github.io/)
 
 Node.js 24+ gerekir. GeriSar ve Defter için ayrıca Python 3.12+ gerekir. Tüm araçlar yerelde çalışır.
 

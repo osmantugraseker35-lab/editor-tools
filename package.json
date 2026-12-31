@@ -7,7 +7,7 @@
   "engines": {
     "vscode": "^1.90.0"
   },
-  "repository": "https://github.com/osmantugraseker35-lab/editor-araclari",
+  "repository": "https://github.com/osmantugraseker35-lab/editor-tools",
   "main": "./extension.cjs",
   "capabilities": {
     "untrustedWorkspaces": {

@@ -8,10 +8,11 @@ revs = dict(gerisar='2751fe1b00853abcfb2fb6ec45cb29528464a23a',
             defter='f563bc17c1c731fc8e3004893b57e2d7afdca85a',
             kilit='4d5b8ea8aa2bdb5efcdae7912271ddfd0fc8e9f5',
             sapma='cfed93735dbc618e7be3b93cbfedb61ac1090b28')
+repos = dict(gerisar='python-rewind', defter='pure-python-sql', kilit='pg-lock-check', sapma='api-diff')
 for tool,rev in revs.items():
     src=base/tool
     if not src.exists():
-        subprocess.run(['git','clone','https://github.com/osmantugraseker35-lab/'+tool+'.git',str(src)],check=True)
+        subprocess.run(['git','clone','https://github.com/osmantugraseker35-lab/'+repos[tool]+'.git',str(src)],check=True)
         subprocess.run(['git','checkout',rev],cwd=src,check=True)
     if subprocess.check_output(['git','rev-parse','HEAD'],cwd=src,text=True).strip()!=rev:
         sys.exit('Farklı sürüm: '+tool)
